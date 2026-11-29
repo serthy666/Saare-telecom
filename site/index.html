@@ -125,7 +125,7 @@ section{padding-block:30px 6px}
 .filtres{display:flex;gap:4px;overflow-x:auto;padding:5px;margin-bottom:18px;border-radius:999px;scrollbar-width:none;width:max-content;max-width:100%}
 .filtres button{flex:none;border:0;border-radius:999px;padding:8px 15px;min-height:40px;font-weight:800;font-size:14px;cursor:pointer;background:none;color:var(--texte-2);transition:background .2s}
 .filtres button[aria-pressed="true"]{color:var(--noir);background:radial-gradient(120% 90% at 50% -20%,#FFF3B0,#FFC400);box-shadow:inset 0 -1px 2px rgba(0,0,0,.12),0 6px 14px -6px rgba(0,0,0,.45)}
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;perspective:1100px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 @media (min-width:760px){.grille{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:20px}}
 .produit{display:flex;flex-direction:column;min-width:0;padding:8px;border-radius:var(--r);transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1);
   --mx:30%;--my:0%}
@@ -246,9 +246,10 @@ section{padding-block:30px 6px}
 .coeur:active{scale:.8}
 .coeur.bat{animation:bat .5s cubic-bezier(.34,1.56,.64,1)}
 @keyframes bat{0%{scale:1}35%{scale:1.35}100%{scale:1}}
-.actions{display:flex;gap:8px;margin-top:10px;transform:translateZ(20px)}
+.actions{display:flex;gap:8px;margin-top:10px;position:relative;z-index:3}
 .produit .actions .bouton{margin:0;width:auto;flex:1;padding:10px 12px;font-size:14px;transform:none;min-height:44px}
-.bouton.commander{color:#fff;background:radial-gradient(120% 90% at 50% -20%,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),linear-gradient(180deg,#34D873,#1DA851);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 20px -10px rgba(0,0,0,.45)}
+.bouton.commander{width:100%;color:#fff;background:radial-gradient(120% 90% at 50% -20%,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),linear-gradient(180deg,#34D873,#1DA851);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 20px -10px rgba(0,0,0,.45)}
+.bouton.commander>*{pointer-events:none}
 .produit.epuise .photo img{filter:grayscale(.85) brightness(.75)}
 .badge.epuise{background:linear-gradient(180deg,rgba(60,66,82,.92),rgba(30,34,46,.92))}
 .stock.epuise{color:var(--danger)}
